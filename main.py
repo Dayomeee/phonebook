@@ -1,9 +1,8 @@
 from storage import load_contacts, save_contacts, log
 
-my_contacts = load_contacts()
-
 
 def main():
+    my_contacts = load_contacts()
     while True:
         print(
             "Choose operation:",
@@ -49,8 +48,8 @@ def main():
             break
         else:
             print("Unknown option")
+    save_contacts(my_contacts)
 
 
 if __name__ == "__main__":
     main()
-    save_contacts(my_contacts)
