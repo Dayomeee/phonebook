@@ -1,8 +1,41 @@
+from models import Contact
 from storage import load_contacts, save_contacts, log
 
 
+class ContactBook:
+    def __init__(self):
+        self.contacts = load_contacts()
+
+    def add(self, name, number):
+        self.contacts[name] = Contact(name, number)
+        save_contacts(self.contacts)
+        log("Contact added")
+
+    def find(self, name):
+        try:
+            contact = self.contacts[name]
+            log("Contact was found by name")
+            return contact
+        except KeyError:
+            return None
+
+    def delete(self, name):
+        try:
+            del self.contacts[name]
+            save_contacts(self.contacts)
+            log("Contact was deleted")
+            return True
+        except KeyError:
+            return False
+
+    def all(self):
+        log("All contacts were shown")
+        return list(self.contacts.values())
+
+
 def main():
-    my_contacts = load_contacts()
+    contactbook = ContactBook()
+
     while True:
         print(
             "Choose operation:",
@@ -13,42 +46,51 @@ def main():
             "5. Exit",
             sep="\n",
         )
+
         operation = input()
+
         if operation == "1":
             print("How you want to call contact:", end=" ")
             name = input().lower()
             print(f"Which number {name} have:", end=" ")
             number = input()
-            my_contacts[name] = number
+
+            contactbook.add(name, number)
             print("Contact added!")
-            log("Contact added")
+
         elif operation == "2":
             print("Enter the name of the contact you would like to find:", end=" ")
             name = input().lower()
-            try:
-                print(name + ":", my_contacts[name])
-                log("Contact was found by name")
-            except KeyError:
+
+            contact = contactbook.find(name)
+
+            if contact is not None:
+                print(contact)
+            else:
                 print("Contact not found")
+
         elif operation == "3":
             print("Choose contact to delete:", end=" ")
-            contact = input().lower()
-            try:
-                del my_contacts[contact]
+            name = input().lower()
+
+            if contactbook.delete(name):
                 print("Contact has been deleted")
-                log("Contact was deleted")
-            except KeyError:
+            else:
                 print("Contact not found")
+
         elif operation == "4":
-            for key, value in my_contacts.items():
-                print(f"Name: {key} | Number: {value}")
-            log("All contacts were shown")
+            contacts = contactbook.all()
+
+            for contact in contacts:
+                print(contact)
+
         elif operation == "5":
             log("The program has been closed")
             break
+
         else:
             print("Unknown option")
-    save_contacts(my_contacts)
+            log(f"An unknown command was entered({operation})")
 
 
 if __name__ == "__main__":

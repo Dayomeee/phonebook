@@ -1,3 +1,4 @@
 venv/
 contacts.json
 operations.txt
+__pycache__/
