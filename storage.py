@@ -3,7 +3,7 @@ from models import Contact
 from dataclasses import asdict
 
 
-def load_contacts():
+def load_contacts() -> dict[str, Contact]:
     try:
         with open("contacts.json", "r", encoding="utf-8") as f:
             dict1 = json.load(f)
@@ -16,7 +16,7 @@ def load_contacts():
         return {}
 
 
-def save_contacts(contacts):
+def save_contacts(contacts: dict[str, Contact]) -> dict[str, Contact]:
     dict_contacts = {}
     for key, value in contacts.items():
         dict_contacts[key] = asdict(value)
@@ -25,6 +25,6 @@ def save_contacts(contacts):
         json.dump(dict_contacts, f, ensure_ascii=False, indent=2)
 
 
-def log(message):
+def log(message: str) -> None:
     with open("operations.txt", "a", encoding="utf-8") as f:
         f.write(message + "\n")

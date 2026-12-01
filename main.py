@@ -3,15 +3,19 @@ from storage import load_contacts, save_contacts, log
 
 
 class ContactBook:
-    def __init__(self):
+    def __init__(self) -> None:
         self.contacts = load_contacts()
 
-    def add(self, name, number):
+    def add(self, name: str, number: str) -> None:
         self.contacts[name] = Contact(name, number)
         save_contacts(self.contacts)
         log("Contact added")
 
-    def find(self, name):
+    def find(
+        self, name: str
+    ) -> (
+        dict[str, Contact] | None
+    ):  # Не знаю как правильно отметить что может вывеститсь еще, надеюсь отметил правильно
         try:
             contact = self.contacts[name]
             log("Contact was found by name")
@@ -19,7 +23,7 @@ class ContactBook:
         except KeyError:
             return None
 
-    def delete(self, name):
+    def delete(self, name: str) -> bool:
         try:
             del self.contacts[name]
             save_contacts(self.contacts)
@@ -28,7 +32,7 @@ class ContactBook:
         except KeyError:
             return False
 
-    def all(self):
+    def all(self) -> None:
         log("All contacts were shown")
         return list(self.contacts.values())
 
